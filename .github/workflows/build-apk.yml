@@ -138,6 +138,7 @@ jobs:
           mkdir -p android-app/app/src/main/assets/www
           cp -r "$WEB_DIR"/index.html "$WEB_DIR"/styles.css "$WEB_DIR"/app.js "$WEB_DIR"/data android-app/app/src/main/assets/www/
           [ -d "$WEB_DIR/icons" ] && cp -r "$WEB_DIR/icons" android-app/app/src/main/assets/www/ || true
+          printf "\ndependencies { implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') }\n" >> android-app/app/build.gradle
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
